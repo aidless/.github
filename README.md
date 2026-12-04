@@ -17,6 +17,8 @@ GitHub automatically uses these files in any repository that does not define its
 | `SUPPORT.md` | Where to ask for help |
 | `CODE_OF_CONDUCT.md` | Community standard |
 | `GITHUB_PLAYBOOK.md` | How the portfolio is operated |
+| `scripts/validate_defaults.py` | Structural validation of these defaults; `--selftest` proves the check can fail |
+| `.github/workflows/validate.yml` | CI for this repository only — workflows are **not** inherited by other repositories |
 
 ## Override for one repository
 

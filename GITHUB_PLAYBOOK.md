@@ -203,4 +203,16 @@ The initial rollout on 2026-12-04 covered 174 non-archived, non-fork repositorie
 - applied the branch protection baseline to repositories without protection;
 - audited CI coverage and recorded red or missing workflows instead of requiring nonexistent checks.
 
+### Coverage at bootstrap
+
+| Check | Result | Interpretation |
+| --- | --- | --- |
+| Branch protection | 152 / 174 | 22 private repositories return HTTP 403 on the current plan; the baseline is not available without GitHub Pro or making them public. |
+| Local PR template | 46 / 174 | The other 128 inherit `.github/PULL_REQUEST_TEMPLATE.md`; this is effective coverage, not a gap. |
+| Local issue-template directory | 51 / 174 | The other 123 inherit the default forms. A repository with any local `ISSUE_TEMPLATE` content opts out of all defaults, so check the override rather than assuming partial inheritance. |
+| Workflow present | 146 / 174 | 28 repositories have no workflow; these are mostly data, documentation, or archived-in-place experiments. |
+| Latest default-branch run | 129 green / 16 red / 28 none | Red is a triage input, not an automatic failure of the repository. |
+
+The 22 private repositories are listed in [`aidless/aidless#12`](https://github.com/aidless/aidless/issues/12). The 16 red repositories are listed in [`aidless/aidless#11`](https://github.com/aidless/aidless/issues/11). The central `.github` repository is protected separately; it is not part of the 174-repository denominator.
+
 Exceptions are recorded in the project and in the repository's own README. A future change to this playbook should update the bootstrap record only when it changes the operating model, not for every wording edit.
