@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a reproducible defect or a wrong result
+title: "[Bug]: "
+labels: ["bug", "needs-info"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please provide enough detail to reproduce the problem without guessing.
+        Remove secrets, tokens, and personal data before submitting.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and why it is wrong.
+      placeholder: "Example: running `make eval` returns 0.71, but the same commit returned 0.83 yesterday."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: State the correct behavior or the result you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Exact command, input, or link. A minimal example is more useful than a screenshot.
+      render: shell
+      placeholder: |
+        git clone ...
+        cd ...
+        python -m ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      description: Tag, commit SHA, or date. Do not write "latest".
+      placeholder: "v1.2.3 or 4f2a9c1"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or evidence
+      description: Paste the shortest relevant traceback or output. Link to a gist or artifact if it is long.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I can reproduce this on the current default branch.
+          required: true
+        - label: I removed secrets, tokens, and personal data from this report.
+          required: true
