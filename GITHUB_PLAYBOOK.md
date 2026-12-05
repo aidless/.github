@@ -131,6 +131,8 @@ Every non-archived repository with a default branch should have:
 
 Required status checks are added only when the repository has a stable CI workflow with a known check name. Requiring a check that does not exist blocks every PR. For repositories without stable CI, the baseline is protection without required checks.
 
+**Plan limit (decided 2026-12-04):** the account stays on GitHub Free. Private repositories cannot use branch protection or native secret scanning, and this is accepted rather than pending an upgrade. For those repositories the standing controls are the shared `secret-scan` workflow (§8), the local `pre-push` hook, and the rule that research branches are committed locally and never force-pushed. Do not make a private repository public just to obtain a protection feature.
+
 Recommended rollout:
 
 1. Apply the baseline to all repositories.
@@ -209,7 +211,7 @@ The initial rollout on 2026-12-04 covered 174 non-archived, non-fork repositorie
 
 | Check | Result | Interpretation |
 | --- | --- | --- |
-| Branch protection | 152 / 174 | 22 private repositories return HTTP 403 on the current plan; the baseline is not available without GitHub Pro or making them public. |
+| Branch protection | 152 / 174 | 22 private repositories return HTTP 403 on GitHub Free. The account stays on Free by decision (2026-12-04), so this gap is permanent, not pending an upgrade. |
 | Local PR template | 46 / 174 | The other 128 inherit `.github/PULL_REQUEST_TEMPLATE.md`; this is effective coverage, not a gap. |
 | Local issue-template directory | 51 / 174 | The other 123 inherit the default forms. A repository with any local `ISSUE_TEMPLATE` content opts out of all defaults, so check the override rather than assuming partial inheritance. |
 | Workflow present | 146 / 174 | 28 repositories have no workflow; these are mostly data, documentation, or archived-in-place experiments. |
