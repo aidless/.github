@@ -164,6 +164,8 @@ Rules:
 - Enable private vulnerability reporting and Dependabot alerts on repositories that accept outside code.
 - Never commit tokens, `.env` files, private keys, or customer data. If a secret is committed, rotate it first; deleting the commit is not enough.
 - Use least-privilege `GITHUB_TOKEN` permissions in workflows.
+- Every repository calls the shared `secret-scan` workflow (`.github/workflows/secret-scan.yml` in `aidless/.github`). It scans the pushed commit range, not the whole history, so existing test fixtures do not turn every push red.
+- Install the local gate with `scripts/install-pre-push.sh`; it preserves any existing `pre-push` hook as `pre-push.local` and then runs gitleaks on the outgoing range.
 
 ## 9. Cadence
 
