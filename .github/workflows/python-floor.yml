@@ -42,7 +42,7 @@ jobs:
           versions = []
           for wf in (root / ".github/workflows").glob("*.yml"):
               for line in wf.read_text().splitlines():
-                  vm = re.match(r'\s*python-version:\s*"3\.(\d+)"', line)
+                  vm = re.match(r"""\s*python-version:\s*['"]3\.(\d+)['"]""", line)
                   if vm:
                       versions.append((int(vm.group(1)), wf.name))
           if not versions:
